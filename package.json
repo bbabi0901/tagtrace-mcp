@@ -1,0 +1,62 @@
+{
+  "name": "tagtrace-mcp",
+  "version": "0.1.0",
+  "description": "MCP server that records the analytics events a running web app sends (GA4, Segment, Amplitude, Mixpanel, PostHog, dataLayer) and checks them against your tracking plan.",
+  "scripts": {
+    "build": "tsc",
+    "prepare": "tsc",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit",
+    "prepublishOnly": "npm run build && npm test"
+  },
+  "keywords": [
+    "mcp",
+    "mcp-server",
+    "analytics",
+    "tracking-plan",
+    "ga4",
+    "segment",
+    "amplitude",
+    "mixpanel",
+    "posthog",
+    "datalayer",
+    "chrome-devtools-protocol",
+    "ai-agent"
+  ],
+  "author": "Yoonsoo Kim (https://github.com/bbabi0901)",
+  "license": "MIT",
+  "type": "module",
+  "bin": {
+    "tagtrace-mcp": "dist/cli.js"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=22.12"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/bbabi0901/tagtrace-mcp.git"
+  },
+  "mcpName": "io.github.bbabi0901/tagtrace-mcp",
+  "dependencies": {
+    "@modelcontextprotocol/server": "^2.6.0",
+    "ajv": "^8.20.0",
+    "puppeteer-core": "^26.3.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@amplitude/analytics-browser": "^2.55.2",
+    "@modelcontextprotocol/client": "^2.6.0",
+    "@puppeteer/browsers": "^3.3.3",
+    "@segment/analytics-next": "^1.84.4",
+    "@types/node": "^26.6.12",
+    "mixpanel-browser": "^2.88.0",
+    "posthog-js": "^1.467.3",
+    "typescript": "^7.1.2",
+    "vitest": "^5.1.2"
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "ignore": ["purchase_test"],
+  "events": {
+    "view_item": {
+      "description": "Product detail page shown.",
+      "properties": {
+        "type": "object",
+        "required": ["currency", "value", "items"],
+        "properties": {
+          "currency": { "type": "string", "enum": ["KRW", "USD"] },
+          "value": { "type": "number" },
+          "items": { "$ref": "#/$defs/items" }
+        },
+        "$defs": {
+          "items": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "required": ["item_id", "price", "quantity"],
+              "properties": { "item_id": { "type": "string" }, "price": { "type": "number" }, "quantity": { "type": "integer", "minimum": 1 } }
+            }
+          }
+        }
+      }
+    },
+    "add_to_cart": {
+      "description": "Item added from the product page or the quick-add button.",
+      "vendors": ["ga4", "dataLayer"],
+      "properties": {
+        "type": "object",
+        "required": ["currency", "value", "items"],
+        "properties": {
+          "currency": { "type": "string", "enum": ["KRW", "USD"] },
+          "value": { "type": "number" },
+          "items": {
+            "type": "array",
+            "minItems": 1,
+            "items": { "type": "object", "required": ["item_id", "price", "quantity"] }
+          }
+        }
+      }
+    },
+    "sign_up": {
+      "properties": {
+        "type": "object",
+        "required": ["method"],
+        "properties": { "method": { "enum": ["email", "google", "kakao"] } },
+        "additionalProperties": false
+      }
+    }
+  }
+}
